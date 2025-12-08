@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Super Admin</title>
+    <link rel="stylesheet" href="{% static 'Mystyle/style.css' %}?v=3">
+</head>
+<body>
+
+<header>
+    <h1>Dashboard Super Admin</h1>
+</header>
+
+<div class="container">
+    <h2>Kelola Admin</h2>
+    {% if data %}
+        {% for item in data %}
+            {% if not item.is_staff and not item.is_superuser %}
+                <div class="user-card">
+                    <p>User: {{item.username}}</p>
+                    <a class="btn primary" href="/ubah/{{ item.id }}/">Jadikan Admin</a>
+                </div>
+            {% else %}
+                <div class="user-card">
+                    <p>User: {{item.username}}</p>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</div>
+    <a class="btn danger" href="/logout/">Logout</a>
+</body>
+</html>

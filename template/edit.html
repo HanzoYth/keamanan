@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Pengumuman</title>
+    <link rel="stylesheet" href="{% static 'Mystyle/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Edit Pengumuman</h1>
+</header>
+
+<div class="container">
+    <form method="POST">
+        {% csrf_token %}
+        <label>Judul</label>
+        <input type="text" name="judul" value="Judul Lama" required>
+
+        <label>Isi Pengumuman</label>
+        <textarea name="isi" rows="6" required>Isi pengumuman lama...</textarea>
+
+        <button class="btn primary" type="submit">Update</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard User</title>
+    <link rel="stylesheet" href="{% static 'Mystyle/style.css' %}?v=3">
+</head>
+<body>
+
+<header>
+    <h1>Dashboard User</h1>
+</header>
+
+<div class="container">
+    <h2>Pengumuman Terbaru</h2>
+    
+    <div class="announcement">
+        {% if data %}
+            {% for item in data %}
+                <h3>{{ item.judul }}</h3>
+                <p>{{ item.isi }}</p>
+
+                <a class="btn" href="/detail/">Lihat Detail</a>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <br><br>
+
+    <a class="btn danger" href="/logout/">Logout</a>
+</div>
+
+</body>
+</html>
